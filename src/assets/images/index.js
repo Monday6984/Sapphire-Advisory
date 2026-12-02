@@ -9,27 +9,27 @@
 // `sizes` must describe that drawn width, not the frame width, or the browser
 // picks a file that is too small and the photo looks soft.
 
-import heroSrcSet from './sapphire-hero.png?w=640;960;1280;1672&format=webp&quality=86&as=srcset';
-import heroSrc from './sapphire-hero.png?w=1280&format=webp&quality=86';
-import helpSrcSet from './help-when-the-questions-arrive.png?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
-import helpSrc from './help-when-the-questions-arrive.png?w=1200&format=webp&quality=86';
+// hero, help and why are licensed Pexels photographs (see PHOTO-SOURCES.md).
+import heroSrcSet from './hero-adviser-window.jpg?w=640;960;1280;1672&format=webp&quality=86&as=srcset';
+import heroSrc from './hero-adviser-window.jpg?w=1280&format=webp&quality=86';
+import helpSrcSet from './help-colleagues-review.jpg?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
+import helpSrc from './help-colleagues-review.jpg?w=1200&format=webp&quality=86';
 import fintechSrcSet from './fintech.png?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
 import fintechSrc from './fintech.png?w=800&format=webp&quality=86';
 import healthcareSrcSet from './healthcare.png?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
 import healthcareSrc from './healthcare.png?w=800&format=webp&quality=86';
-import ukSrcSet from './uk-expansion.png?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
-import ukSrc from './uk-expansion.png?w=800&format=webp&quality=86';
-import whySrcSet from './why-sapphire.png?w=480;800;1200;1671&format=webp&quality=86&as=srcset';
-import whySrc from './why-sapphire.png?w=1200&format=webp&quality=86';
+import ukSrcSet from './uk-team-city.jpg?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
+import ukSrc from './uk-team-city.jpg?w=800&format=webp&quality=86';
+import whySrcSet from './why-adviser-clients.jpg?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
+import whySrc from './why-adviser-clients.jpg?w=1200&format=webp&quality=86';
 
-// Services page photography (service-advice.png is the same photograph as
-// why-sapphire.png; the build emits identical files only once).
-import adviceSrcSet from './service-advice.png?w=480;800;1200;1671&format=webp&quality=86&as=srcset';
-import adviceSrc from './service-advice.png?w=800&format=webp&quality=86';
-import complianceSrcSet from './service-compliance.png?w=480;800;1200;1536&format=webp&quality=86&as=srcset';
-import complianceSrc from './service-compliance.png?w=800&format=webp&quality=86';
-import cultureSrcSet from './service-culture.png?w=480;800;1200;1536&format=webp&quality=86&as=srcset';
-import cultureSrc from './service-culture.png?w=800&format=webp&quality=86';
+// Services and Training photography (licensed Pexels photos)
+import servicesHeroSrcSet from './services-consultation.jpg?w=640;960;1280;1672&format=webp&quality=86&as=srcset';
+import servicesHeroSrc from './services-consultation.jpg?w=1280&format=webp&quality=86';
+import complianceSrcSet from './compliance-review.jpg?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
+import complianceSrc from './compliance-review.jpg?w=800&format=webp&quality=86';
+import cultureSrcSet from './training-presenter.jpg?w=480;800;1200;1672&format=webp&quality=86&as=srcset';
+import cultureSrc from './training-presenter.jpg?w=1280&format=webp&quality=86';
 
 // Who we help page photography
 import ukSkylineSrcSet from './uk-skyline.png?w=480;800;1200;1536&format=webp&quality=86&as=srcset';
@@ -41,16 +41,18 @@ export const images = {
   hero: {
     src: heroSrc,
     srcSet: heroSrcSet,
-    ...SIZE,
-    alt: 'Professional adviser working in a modern office',
-    position: '64% 30%',
+    width: 2200,
+    height: 1467,
+    alt: 'Adviser at her desk by a sunlit window, holding up a document',
+    position: '57% 30%',
   },
   help: {
     src: helpSrc,
     srcSet: helpSrcSet,
-    ...SIZE,
-    alt: 'Business professionals discussing data protection and strategy',
-    position: '44% 40%',
+    width: 2200,
+    height: 1238,
+    alt: 'Two colleagues reviewing a document together at an office desk',
+    position: '45% 0%',
   },
   fintech: {
     src: fintechSrc,
@@ -69,17 +71,18 @@ export const images = {
   uk: {
     src: ukSrc,
     srcSet: ukSrcSet,
-    ...SIZE,
-    alt: 'Business professionals discussing expansion in London',
-    position: '50% 40%',
+    width: 2200,
+    height: 1469,
+    alt: 'Team of colleagues walking and talking outside a city office',
+    position: '45% 25%',
   },
   why: {
     src: whySrc,
     srcSet: whySrcSet,
-    width: 1671,
-    height: 941,
-    alt: 'Professional adviser consulting with a client',
-    position: '40% 30%',
+    width: 2200,
+    height: 1454,
+    alt: 'Adviser talking clients through a document at a meeting table',
+    position: '55% 25%',
   },
 };
 
@@ -88,13 +91,13 @@ export const images = {
 export const aboutImages = {
   hero: {
     ...images.why,
-    alt: 'Business professionals discussing data protection in a modern office',
-    position: '42% 30%',
+    alt: 'Adviser discussing data protection with clients at a meeting table',
+    position: '55% 25%',
   },
   story: {
     ...images.help,
-    alt: 'Business professionals discussing strategy in a modern office',
-    position: '46% 40%',
+    alt: 'Two colleagues working through a document in a modern office',
+    position: '45% 0%',
   },
 };
 
@@ -103,39 +106,36 @@ export const aboutImages = {
 // To add one: import it above and replace its entry below. A service without
 // an entry simply renders without a photo.
 export const servicesHeroImage = {
-  ...images.help,
-  position: '44% 40%',
+  src: servicesHeroSrc,
+  srcSet: servicesHeroSrcSet,
+  width: 2200,
+  height: 1467,
+  alt: 'Two colleagues talking through a problem at a laptop in a meeting room',
+  position: '50% 32%',
 };
 
 export const serviceImages = {
-  ongoing: {
-    src: adviceSrc,
-    srcSet: adviceSrcSet,
-    width: 1671,
-    height: 941,
-    alt: 'Professional adviser consulting with a client',
-    position: '40% 30%',
-  },
+  ongoing: { ...images.why, position: '55% 25%' },
   compliant: {
     src: complianceSrc,
     srcSet: complianceSrcSet,
-    width: 1536,
-    height: 1024,
-    alt: 'Two professionals reviewing compliance documents in a modern office',
-    position: '48% 35%',
+    width: 2200,
+    height: 1467,
+    alt: 'Two colleagues working through documents and laptops together',
+    position: '50% 28%',
   },
-  incident: { ...images.hero, position: '64% 30%' },
+  incident: { ...images.hero, position: '57% 30%' },
   new: { ...images.fintech, position: '42% 35%' },
-  partners: { ...images.uk, position: '52% 40%' },
+  partners: { ...images.uk, position: '45% 25%' },
   culture: {
     src: cultureSrc,
     srcSet: cultureSrcSet,
-    width: 1536,
-    height: 1024,
-    alt: 'Adviser leading a data protection training session with a team',
-    position: '50% 30%',
+    width: 2200,
+    height: 1469,
+    alt: 'Adviser presenting to a team in a meeting room',
+    position: '40% 25%',
   },
-  uk: { ...images.uk, position: '30% 40%' },
+  uk: { ...images.uk, position: '35% 25%' },
 };
 
 // Sector photography, keyed by sector id (see data/sectors.js).
@@ -146,10 +146,9 @@ export const sectorImages = {
 };
 
 // Who we help page. No dedicated hero file has been supplied, so the hero
-// uses the three-person London discussion (closest to the approved mockup);
-// the UK section uses the dedicated skyline photograph.
+// reuses the UK team photo; the UK section uses the dedicated skyline photograph.
 export const whoWeHelpImages = {
-  hero: { ...images.uk, position: '50% 40%' },
+  hero: { ...images.uk, position: '45% 25%' },
   sectors: {
     fintech: { ...images.fintech, position: '45% 35%' },
     healthtech: { ...images.healthtech, position: '45% 35%' },
@@ -164,24 +163,22 @@ export const whoWeHelpImages = {
   },
 };
 
-// Training page. No training-specific files (training-hero / training-matters)
-// have been supplied, so these reuse the closest existing photographs: the
-// team training session, and two people working through compliance guidance.
+// Training page. Shares the Services training and compliance photographs.
 export const trainingImages = {
   hero: {
     src: cultureSrc,
     srcSet: cultureSrcSet,
-    width: 1536,
-    height: 1024,
-    alt: 'Professional team taking part in a data protection training workshop',
-    position: '56% 30%',
+    width: 2200,
+    height: 1469,
+    alt: 'Trainer presenting to a small team around a meeting table',
+    position: '45% 25%',
   },
   matters: {
     src: complianceSrc,
     srcSet: complianceSrcSet,
-    width: 1536,
-    height: 1024,
-    alt: 'Two professionals working through data protection guidance together',
-    position: '18% 35%',
+    width: 2200,
+    height: 1467,
+    alt: 'Two colleagues working through data protection guidance together',
+    position: '50% 28%',
   },
 };
