@@ -8,6 +8,7 @@ export const primaryNav = [
   { to: '/who-we-help', label: 'Who we help' },
   { to: '/training', label: 'Training' },
   { to: '/faqs', label: 'FAQs' },
+  { to: '/insights', label: 'Insights' },
   { to: '/contact', label: 'Talk to us', cta: true },
 ];
 
@@ -17,4 +18,5 @@ export const footerExplore = [
   { to: '/who-we-help', label: 'Who we help' },
   { to: '/training', label: 'Training' },
   { to: '/faqs', label: 'FAQs' },
+  { to: '/insights', label: 'Insights' },
 ];

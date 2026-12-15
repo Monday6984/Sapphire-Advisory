@@ -1,0 +1,16 @@
+.message {
+  max-width: 34em;
+  padding-block: 8px;
+  border-left: 2px solid var(--gold);
+  padding-left: clamp(20px, 3vw, 32px);
+}
+
+.heading {
+  font-size: clamp(24px, 2.4vw, 30px);
+  color: var(--section-heading, var(--navy));
+}
+
+.text {
+  margin: 14px 0 20px;
+  color: var(--section-muted, var(--grey));
+}

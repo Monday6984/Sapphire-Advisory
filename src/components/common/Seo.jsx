@@ -6,16 +6,27 @@ import { absoluteUrl, SOCIAL_IMAGE } from '../../lib/site';
  * anywhere in the tree into <head>, and swaps them on route change.
  *
  * Pass a route entry from data/seo.js: <Seo {...seo.about} />
- * Canonical and og:url are only emitted once VITE_SITE_URL is configured.
+ * Insight posts also pass `article` ({ publishedTime, modifiedTime }),
+ * `imageAlt` and, when the editor ticks "hide from Google", `noindex`.
  */
-export default function Seo({ title, description, path = '/', type = 'website', image = SOCIAL_IMAGE }) {
+export default function Seo({
+  title,
+  description,
+  path = '/',
+  type = 'website',
+  image = SOCIAL_IMAGE,
+  imageAlt,
+  article,
+  noindex = false,
+}) {
   const url = absoluteUrl(path);
 
   return (
     <>
       <title>{title}</title>
       {description && <meta name="description" content={description} />}
-      {url && <link rel="canonical" href={url} />}
+      {noindex && <meta name="robots" content="noindex, follow" />}
+      {url && !noindex && <link rel="canonical" href={url} />}
 
       {/* Open Graph */}
       <meta property="og:site_name" content={SITE_NAME} />
@@ -25,6 +36,13 @@ export default function Seo({ title, description, path = '/', type = 'website', 
       {url && <meta property="og:url" content={url} />}
       <meta property="og:locale" content="en_GB" />
       {image && <meta property="og:image" content={image} />}
+      {image && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+      {article?.publishedTime && (
+        <meta property="article:published_time" content={article.publishedTime} />
+      )}
+      {article?.modifiedTime && (
+        <meta property="article:modified_time" content={article.modifiedTime} />
+      )}
 
       {/* Twitter / X — large card only when a sharing image exists */}
       <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />

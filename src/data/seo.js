@@ -48,6 +48,12 @@ export const seo = {
     description:
       'Straight answers to common UK data protection questions about DPOs, data breaches, DPIAs, subject access requests and expanding into the UK.',
   },
+  insights: {
+    path: '/insights',
+    title: 'Data Protection Insights | Sapphire Advisory',
+    description:
+      'Plain-English articles on UK GDPR and data protection for fintech and healthtech startups and scaleups.',
+  },
   contact: {
     path: '/contact',
     title: 'Contact Sapphire Advisory | Data Protection Support',

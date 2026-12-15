@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/insights/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(LinkedInBot|facebookexternalhit|Facebot|meta-externalagent|Twitterbot|WhatsApp|Slackbot|Discordbot|TelegramBot|Pinterestbot|redditbot|Applebot|SkypeUriPreview|Embedly|bitlybot|Iframely|Bluesky|Mastodon|MicrosoftPreview).*"
+        }
+      ],
+      "destination": "/api/share?slug=:slug"
+    },
+    { "source": "/sitemap-insights.xml", "destination": "/api/sitemap-insights" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

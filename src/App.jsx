@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
@@ -9,10 +10,17 @@ import WhoWeHelp from './pages/WhoWeHelp';
 import Training from './pages/Training';
 import FAQs from './pages/FAQs';
 import Contact from './pages/Contact';
+import Insights from './pages/Insights';
+import NotFound from './pages/NotFound';
 
-export default function App() {
+// Loaded on demand: the post page carries the rich-text renderer, and the
+// editor (Studio) is large and only used by the client.
+const InsightPost = lazy(() => import('./pages/InsightPost'));
+const StudioPage = lazy(() => import('./pages/Studio'));
+
+function Site() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <a href="#main" className="skip-link">
         Skip to content
@@ -21,20 +29,41 @@ export default function App() {
       <Header />
 
       <main id="main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/who-we-help" element={<WhoWeHelp />} />
-          <Route path="/training" element={<Training />} />
-          <Route path="/faqs" element={<FAQs />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* Unknown paths fall back to home, as the original site did */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/who-we-help" element={<WhoWeHelp />} />
+            <Route path="/training" element={<Training />} />
+            <Route path="/faqs" element={<FAQs />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/insights" element={<Insights />} />
+            <Route path="/insights/:slug" element={<InsightPost />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <Footer />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/studio/*"
+          element={
+            <Suspense fallback={<p style={{ padding: 24 }}>Loading the editor…</p>}>
+              <StudioPage />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<Site />} />
+      </Routes>
     </BrowserRouter>
   );
 }

@@ -14,7 +14,8 @@ function seoFiles(siteUrl) {
     name: 'sapphire-seo-files',
     apply: 'build',
     generateBundle() {
-      const robots = ['User-agent: *', 'Allow: /'];
+      // /studio is the client's editor: nothing there for search engines
+      const robots = ['User-agent: *', 'Allow: /', 'Disallow: /studio'];
 
       if (siteUrl) {
         const urls = indexablePaths
@@ -25,7 +26,8 @@ function seoFiles(siteUrl) {
           fileName: 'sitemap.xml',
           source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
         });
-        robots.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
+        // sitemap-insights.xml is served by api/sitemap-insights.js on Vercel
+        robots.push('', `Sitemap: ${siteUrl}/sitemap.xml`, `Sitemap: ${siteUrl}/sitemap-insights.xml`);
       } else {
         this.warn('Site URL is empty: sitemap.xml skipped, canonical/og:url tags omitted.');
       }
